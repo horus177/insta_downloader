@@ -1,0 +1,58 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% translate "جاهز للتحميل - حورس" %}</title>
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="{% static 'images/horus_logo.png' %}">
+</head>
+<body>
+
+    <nav class="navbar-warning">
+        <div class="nav-container" style="display: flex; justify-content: space-around; align-items: center;">
+            <span>{% translate "القائم على الموقع غير مسؤول عن تنزيل أي فيديو يخالف شرع الله" %}</span>
+            
+            <form action="{% url 'set_language' %}" method="post">
+                {% csrf_token %}
+                <select name="language" onchange="this.form.submit()">
+                    {% get_current_language as LANGUAGE_CODE %}
+                    {% get_available_languages as LANGUAGES %}
+                    {% for lang in LANGUAGES %}
+                        <option value="{{ lang.0 }}" {% if lang.0 == LANGUAGE_CODE %}selected{% endif %}>
+                            {{ lang.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </nav>
+
+    <div class="card">
+        <i class="fa-solid fa-circle-check" style="font-size: 50px; color: #4BB543; margin-bottom: 10px;"></i>
+        <h2>{% translate "الفيديو جاهز!" %}</h2>
+        
+        <div class="title-box">
+            <i class="fa-solid fa-hashtag"></i> {{ title }}
+        </div>
+        
+        <a href="{{ video_url }}" class="btn-download" target="_blank">
+            <i class="fa-solid fa-download"></i> {% translate "اضغط للتحميل الآن" %}
+        </a>
+        
+        <a href="/downloader/" class="back-link">
+            <i class="fa-solid fa-arrow-right"></i> {% translate "تحميل فيديو آخر" %}
+        </a>
+    </div>
+
+    <footer class="footer-bless">
+        {% translate "صلى على رسول الله ﷺ" %}
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

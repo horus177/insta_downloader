@@ -1,0 +1,139 @@
+:root {
+    --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    --warning-bg: #fff3cd;
+    --warning-text: #856404;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 60px; /* مساحة للناف بار */
+    padding-bottom: 60px; /* مساحة للفوتر */
+}
+
+/* الناف بار (تنبيه شرعي) */
+.navbar-warning {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+    text-align: center;
+    padding: 12px 10px;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 1px solid #ffeeba;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-container select {
+    background: white;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    outline: none;
+}
+
+/* الكارت الأساسي */
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    border: 1px solid #eee;
+}
+
+.horus-badge {
+    background: var(--insta-gradient);
+    color: white;
+    padding: 4px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #e6683c;
+}
+
+button, .btn-download {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: var(--insta-gradient);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+button:hover, .btn-download:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(220,39,67,0.3);
+}
+
+#loading {
+    display: none;
+    margin-top: 15px;
+    color: #dc2743;
+    font-weight: bold;
+}
+
+/* الفوتر (صلاة على النبي) */
+.footer-bless {
+    background: var(--insta-gradient);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ستايلات صفحة التحميل */
+.title-box {
+    background: #fdf2f4;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #444;
+    margin: 15px 0;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #888;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .navbar-warning { font-size: 12px; }
+    .card { padding: 25px; }
+}
